@@ -1,0 +1,3 @@
+ALTER TABLE rsvp_responses(
+  ADD COLUMN bus_ride BOOLEAN DEFAULT FALSE;
+)

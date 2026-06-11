@@ -1,0 +1,46 @@
+kroonbrollop.se, www.kroonbrollop.se {
+
+    @api {
+        path /api/*
+      }
+      rate_limit @api {
+          zone api
+          key {remote_host}
+          events 100
+          window 1m
+        }
+
+    handle /api/* {
+        reverse_proxy backend:8080
+    }
+
+    @admin {
+        path /admin/*
+    }
+
+    rate_limit @admin {
+        zone admin
+        key {remote_host}
+        events 10
+        window 1m
+      }
+
+    handle /admin/* {
+        reverse_proxy backend:8080
+    }
+    
+    handle {
+        root * /srv/frontend/build
+        try_files {path} /index.html
+        file_server
+    }
+    
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "strict-origin-when-cross-origin"
+    }
+    
+    encode gzip
+}

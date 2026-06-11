@@ -1,0 +1,79 @@
+.DS_Store
+.env.production
+# Go
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+go.work
+.env
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Vite
+.vite/
+dist/
+dist-ssr/
+
+# Build outputs
+build/
+*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Environment
+.env.local
+.env.production
+.env.development
+
+# Dependencies
+vendor/
+
+# Virtual environment
+venv/
+.venv/
+env/
+ENV/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Pytest cache
+.pytest_cache/
+
+
+.coverage
+htmlcov/
+.env.production
+*.log
+node_modules/
+frontend/build/
+frontend/dist
+backend/tmp/

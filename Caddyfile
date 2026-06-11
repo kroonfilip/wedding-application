@@ -1,0 +1,17 @@
+:80 {
+    # Handle API requests
+    handle /api/* {
+        reverse_proxy backend:8080
+    }
+    #Handle admin route
+    handle /admin/* {
+        reverse_proxy backend:8080
+    }
+    
+    # Handle everything else (frontend)
+    handle {
+        root * /srv/frontend/build
+        try_files {path} /index.html
+        file_server
+    }
+}
