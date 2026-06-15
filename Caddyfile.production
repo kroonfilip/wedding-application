@@ -1,4 +1,4 @@
-kroonbrollop.se, www.kroonbrollop.se {
+domain, domain {
 
     @api {
         path /api/*
